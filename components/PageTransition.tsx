@@ -74,7 +74,7 @@ export function CurtainProvider({ children }: { children: React.ReactNode }) {
       {leaving && !reduce && (
         <motion.div
           aria-hidden
-          className="fixed inset-0 z-[90] flex items-center justify-center bg-[#0b0a09]"
+          className="fixed inset-0 z-[90] flex items-center justify-center bg-ink"
           initial={{ clipPath: "inset(50% 0 50% 0)" }}
           animate={{ clipPath: "inset(0 0 0 0)" }}
           transition={{ duration: CLOSE_S, ease: EASE_CURTAIN }}
@@ -93,7 +93,7 @@ export function CurtainProvider({ children }: { children: React.ReactNode }) {
       {entering && !leaving && !reduce && (
         <motion.div
           aria-hidden
-          className="pointer-events-none fixed inset-0 z-[90] flex items-center justify-center bg-[#0b0a09]"
+          className="pointer-events-none fixed inset-0 z-[90] flex items-center justify-center bg-ink"
           initial={{ clipPath: "inset(0 0 0 0)" }}
           animate={{ clipPath: "inset(50% 0 50% 0)" }}
           transition={{ delay: 0.1, duration: OPEN_S, ease: EASE_CURTAIN }}

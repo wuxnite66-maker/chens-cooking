@@ -118,7 +118,7 @@ export default function MenuFlipbookInner({ site }: { site: Content }) {
     <div className="mx-auto w-full max-w-[1180px]">
       <div className="w-full" style={{ perspective: "2400px" }}>
         <div
-          className="relative w-full select-none overflow-hidden rounded-lg border border-line bg-ink shadow-2xl shadow-black/40"
+          className="relative w-full select-none overflow-hidden rounded-lg border border-line bg-surface-2 shadow-xl shadow-ink/15"
           style={{ aspectRatio: `${RATIO}` }}
         >
           {/* base page */}
@@ -152,7 +152,7 @@ export default function MenuFlipbookInner({ site }: { site: Content }) {
           {/* subtle centre spine */}
           <div
             aria-hidden
-            className="pointer-events-none absolute inset-y-0 left-1/2 w-px -translate-x-1/2 bg-black/25"
+            className="pointer-events-none absolute inset-y-0 left-1/2 w-px -translate-x-1/2 bg-ink/15"
           />
 
           {/* click zones: left = back, right = forward, centre = fullscreen */}
@@ -163,7 +163,7 @@ export default function MenuFlipbookInner({ site }: { site: Content }) {
             disabled={!!anim || display <= 0}
             className="group absolute inset-y-0 left-0 w-[28%] cursor-pointer disabled:cursor-default"
           >
-            <span className="absolute left-3 top-1/2 -translate-y-1/2 rounded-full bg-ink/70 px-3 py-2 text-lg text-gold opacity-0 transition-opacity duration-200 group-hover:opacity-100 group-disabled:opacity-0">
+            <span className="absolute left-3 top-1/2 -translate-y-1/2 rounded-full bg-base/80 px-3 py-2 text-lg text-ink opacity-0 transition-opacity duration-200 group-hover:opacity-100 group-disabled:opacity-0">
               ‹
             </span>
           </button>
@@ -173,7 +173,7 @@ export default function MenuFlipbookInner({ site }: { site: Content }) {
             onClick={() => setZoom(display)}
             className="group absolute inset-y-0 left-[28%] right-[28%] cursor-zoom-in"
           >
-            <span className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-ink/60 p-3 text-gold opacity-0 transition-opacity duration-200 group-hover:opacity-100">
+            <span className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-base/80 p-3 text-ink opacity-0 transition-opacity duration-200 group-hover:opacity-100">
               <Magnifier className="h-6 w-6" />
             </span>
           </button>
@@ -184,7 +184,7 @@ export default function MenuFlipbookInner({ site }: { site: Content }) {
             disabled={!!anim || display >= PAGE_COUNT - 1}
             className="group absolute inset-y-0 right-0 w-[28%] cursor-pointer disabled:cursor-default"
           >
-            <span className="absolute right-3 top-1/2 -translate-y-1/2 rounded-full bg-ink/70 px-3 py-2 text-lg text-gold opacity-0 transition-opacity duration-200 group-hover:opacity-100 group-disabled:opacity-0">
+            <span className="absolute right-3 top-1/2 -translate-y-1/2 rounded-full bg-base/80 px-3 py-2 text-lg text-ink opacity-0 transition-opacity duration-200 group-hover:opacity-100 group-disabled:opacity-0">
               ›
             </span>
           </button>
@@ -194,7 +194,7 @@ export default function MenuFlipbookInner({ site }: { site: Content }) {
             type="button"
             aria-label={ui.flipZoom}
             onClick={() => setZoom(display)}
-            className="absolute right-3 top-3 z-10 inline-flex items-center gap-1.5 rounded-full border border-gold/40 bg-ink/70 px-3 py-1.5 text-xs font-semibold text-gold backdrop-blur transition-colors hover:bg-gold hover:text-onAccent"
+            className="absolute right-3 top-3 z-10 inline-flex items-center gap-1.5 rounded-full border border-gold/40 bg-base/85 px-3 py-1.5 text-xs font-semibold text-ink backdrop-blur transition-colors hover:bg-gold hover:text-onAccent"
           >
             <Magnifier className="h-4 w-4" />
             {ui.flipZoom}
@@ -224,7 +224,7 @@ export default function MenuFlipbookInner({ site }: { site: Content }) {
       {zoom !== null &&
         typeof document !== "undefined" &&
         createPortal(
-          <div className="fixed inset-0 z-[130] flex flex-col bg-black/95" role="dialog" aria-modal="true">
+          <div className="fixed inset-0 z-[130] flex flex-col bg-ink/95" role="dialog" aria-modal="true">
             <div className="flex items-center justify-between gap-3 px-4 py-3">
               <button
                 type="button"
@@ -234,7 +234,7 @@ export default function MenuFlipbookInner({ site }: { site: Content }) {
               >
                 <span aria-hidden>‹</span> {ui.flipPrev}
               </button>
-              <span className="tabular text-sm text-cream/80">
+              <span className="tabular text-sm text-onInk/80">
                 {ui.flipPage} {zoom + 1} / {PAGE_COUNT}
               </span>
               <div className="flex items-center gap-2">

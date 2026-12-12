@@ -32,7 +32,7 @@ export function Pricing({ site }: { site: Content }) {
               <article
                 className={`relative flex h-full flex-col rounded-2xl border p-7 transition-colors duration-300 sm:p-8 ${
                   plan.featured
-                    ? "border-gold/50 bg-gradient-to-b from-surface to-surface-2 shadow-xl shadow-black/20"
+                    ? "border-gold/40 bg-surface shadow-xl shadow-ink/10 ring-1 ring-gold/10"
                     : "border-line bg-surface"
                 }`}
               >

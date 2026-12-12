@@ -12,8 +12,8 @@ export function BowlsSection({ site }: { site: Content }) {
       <SectionHeading eyebrow={bowls.eyebrow} title={bowls.title} align="center" />
       <Reveal className="mx-auto mt-4 max-w-2xl text-center">
         <p className="text-lg text-muted">{bowls.sub}</p>
-        <p className="mt-5 inline-flex items-baseline gap-1.5 rounded-full border border-[rgba(201,162,75,0.4)] bg-[rgba(201,162,75,0.08)] px-6 py-2.5">
-          <span className="tabular font-serif text-3xl font-bold text-gold-soft">{bowls.price}</span>
+        <p className="mt-5 inline-flex items-baseline gap-1.5 rounded-full border border-gold/30 bg-gold/8 px-6 py-2.5">
+          <span className="tabular font-serif text-3xl font-bold text-gold">{bowls.price}</span>
           <span className="text-lg font-semibold text-gold">Ft</span>
           <span className="ml-1 text-sm text-muted">{bowls.priceNote}</span>
         </p>
@@ -22,7 +22,7 @@ export function BowlsSection({ site }: { site: Content }) {
       <Reveal stagger staggerDelay={0.12} className="mt-10 grid gap-6 sm:grid-cols-2">
         {bowls.items.map((item) => (
           <RevealItem key={item.name}>
-            <article className="group h-full overflow-hidden rounded-2xl border border-line bg-surface transition-colors duration-300 hover:border-[rgba(201,162,75,0.5)]">
+            <article className="group h-full overflow-hidden rounded-2xl border border-line bg-surface transition-colors duration-300 hover:border-gold/40">
               <div className="relative aspect-[4/3] overflow-hidden">
                 <Image
                   src={item.image}

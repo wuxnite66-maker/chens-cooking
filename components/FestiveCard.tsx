@@ -44,22 +44,22 @@ export function FestiveCard({
 
   return (
     <div
-      className={`overflow-hidden rounded-2xl border border-[rgba(201,162,75,0.4)] bg-[rgba(12,11,9,0.96)] shadow-2xl shadow-black/60 ${
+      className={`overflow-hidden rounded-2xl border border-line bg-surface shadow-xl shadow-ink/10 ${
         compact ? "" : "mx-auto max-w-xl"
       }`}
     >
       {/* gold header rule */}
-      <div aria-hidden className="h-[3px] w-full bg-gradient-to-r from-transparent via-[#e3c77e] to-transparent" />
+      <div aria-hidden className="h-[3px] w-full bg-gradient-to-r from-transparent via-gold to-transparent" />
 
       <div className="space-y-5 p-6 sm:p-7">
         {/* closing days */}
         {closure && (
           <div className="flex items-start gap-3.5">
-            <span className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[rgba(201,162,75,0.35)] bg-[rgba(201,162,75,0.1)] text-gold-soft">
+            <span className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-gold/25 bg-gold/8 text-gold">
               <TreeIcon />
             </span>
             <div className="min-w-0">
-              <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-gold-soft">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-gold">
                 {a?.closure && a.closure.title !== closure.title
                   ? `${closure.title} · ${a.closure.title}`
                   : closure.title}
@@ -74,10 +74,10 @@ export function FestiveCard({
 
         {/* New Year's Eve offer */}
         {nye && (
-          <div className="rounded-xl border border-[rgba(201,162,75,0.3)] bg-[rgba(201,162,75,0.07)] p-5">
+          <div className="rounded-xl border border-gold/20 bg-surface-2 p-5">
             <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1.5">
-              <SparkIcon className="h-5 w-5 shrink-0 text-gold-soft" />
-              <span className="whitespace-nowrap rounded-full bg-[rgba(201,162,75,0.18)] px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-[0.16em] text-gold-soft">
+              <SparkIcon className="h-5 w-5 shrink-0 text-gold" />
+              <span className="whitespace-nowrap rounded-full bg-gold px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-[0.16em] text-onAccent">
                 {a?.nye && a.nye.badge !== nye.badge ? `${nye.badge} · ${a.nye.badge}` : nye.badge}
               </span>
               <span className="text-sm text-muted">{nye.date}</span>
@@ -90,8 +90,8 @@ export function FestiveCard({
 
             <p className="mt-3 flex items-baseline gap-1.5">
               <span
-                className="tabular font-serif text-5xl font-bold text-gold-soft"
-                style={{ textShadow: "0 0 28px rgba(201,162,75,0.4)" }}
+                className="tabular font-serif text-5xl font-bold text-gold"
+                
               >
                 {nye.price}
               </span>

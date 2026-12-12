@@ -9,24 +9,31 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        // Semantic tokens — mapped to CSS variables in globals.css
-        ink: "var(--ink)",          // page background (warm near-black)
-        surface: "var(--surface)",  // raised card surface
-        "surface-2": "var(--surface-2)",
-        line: "var(--line)",        // hairline borders
-        cream: "var(--cream)",      // primary text on dark
-        muted: "var(--muted)",      // secondary text
+        // Semantic tokens — CSS variables hold bare "R G B" triplets, so the
+        // rgb(... / <alpha-value>) form makes opacity modifiers work
+        // (bg-ink/60, border-gold/40 …). See the naming note in globals.css.
+        base: "rgb(var(--base) / <alpha-value>)",      // page background (cream)
+        ink: "rgb(var(--ink) / <alpha-value>)",        // dark cocoa surfaces
+        surface: "rgb(var(--surface) / <alpha-value>)",
+        "surface-2": "rgb(var(--surface-2) / <alpha-value>)",
+        line: "rgb(var(--line) / <alpha-value>)",
+        cream: "rgb(var(--cream) / <alpha-value>)",    // primary text on cream
+        onInk: "rgb(var(--on-ink) / <alpha-value>)",   // text on dark cocoa
+        muted: "rgb(var(--muted) / <alpha-value>)",
         gold: {
-          DEFAULT: "var(--gold)",
-          soft: "var(--gold-soft)",
-          deep: "var(--gold-deep)",
+          DEFAULT: "rgb(var(--gold) / <alpha-value>)",
+          soft: "rgb(var(--gold-soft) / <alpha-value>)",
+          deep: "rgb(var(--gold-deep) / <alpha-value>)",
         },
-        lacquer: "var(--lacquer)",  // restrained red accent
-        onAccent: "var(--on-accent)", // text on gold buttons
+        lacquer: "rgb(var(--lacquer) / <alpha-value>)",
+        onAccent: "rgb(var(--on-accent) / <alpha-value>)",
       },
       fontFamily: {
-        serif: ["var(--font-playfair)", "Georgia", "serif"],
-        sans: ["var(--font-inter)", "system-ui", "sans-serif"],
+        // Display = Oswald (condensed), body = Montserrat. The `serif` slot is
+        // kept so every existing `font-serif` heading picks up the new display
+        // face without touching each component.
+        serif: ["var(--font-display)", "Oswald", "Impact", "sans-serif"],
+        sans: ["var(--font-body)", "system-ui", "sans-serif"],
       },
       fontSize: {
         // Fluid editorial display sizes

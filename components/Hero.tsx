@@ -70,13 +70,13 @@ export function Hero({ site }: { site: Content }) {
       <motion.div
         aria-hidden
         style={{ opacity: overlayOpacity }}
-        className="absolute inset-0 -z-10 bg-gradient-to-t from-black/95 via-black/75 to-black/40"
+        className="absolute inset-0 -z-10 bg-gradient-to-t from-ink/95 via-ink/70 to-ink/30"
       />
-      <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-r from-black/85 to-transparent" />
+      <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-r from-ink/80 to-transparent" />
       <div
         aria-hidden
         className="absolute -z-10 left-0 bottom-0 h-[70vh] w-[70vw] opacity-70"
-        style={{ background: "radial-gradient(60% 60% at 20% 80%, rgba(201,162,75,0.22), transparent 70%)" }}
+        style={{ background: "radial-gradient(60% 60% at 20% 80%, rgba(98,39,55,0.35), transparent 70%)" }}
       />
 
       <div className="mx-auto w-full max-w-content px-5 pb-20 pt-44 sm:px-8 sm:pb-28 md:pt-32">
@@ -85,16 +85,16 @@ export function Hero({ site }: { site: Content }) {
           {/* Promo badge */}
           <motion.p
             variants={item}
-            className="mb-6 inline-flex items-center gap-2.5 rounded-full border border-gold/50 bg-black/40 px-4 py-2 text-xs font-semibold uppercase tracking-[0.28em] text-gold-soft backdrop-blur-sm"
+            className="mb-6 inline-flex items-center gap-2.5 rounded-full border border-white/40 bg-ink/40 px-4 py-2 text-xs font-semibold uppercase tracking-[0.28em] text-white backdrop-blur-sm"
           >
             <span aria-hidden className="animate-pulse text-sm">✦</span>
             {promo.label}
-            <span aria-hidden className="h-3 w-px bg-gold/50" />
-            <span className="text-cream/80">{promo.when}</span>
+            <span aria-hidden className="h-3 w-px bg-white/40" />
+            <span className="text-white/75">{promo.when}</span>
           </motion.p>
 
           {/* Headline = the offer */}
-          <h1 className="font-serif text-display font-semibold leading-[1.02] text-white">
+          <h1 className="font-serif text-display font-bold uppercase leading-[0.95] tracking-[-0.01em] text-white">
             <motion.span variants={item} className="block">
               {promo.headline}
             </motion.span>
@@ -103,8 +103,8 @@ export function Hero({ site }: { site: Content }) {
           {/* Price — the eye-catcher */}
           <motion.div variants={item} className="mt-6 flex flex-wrap items-baseline gap-x-4 gap-y-1">
             <span
-              className="font-serif text-6xl font-bold text-gold-soft sm:text-7xl"
-              style={{ textShadow: "0 0 34px rgba(201,162,75,0.55)" }}
+              className="font-serif text-6xl font-bold text-white sm:text-7xl"
+              
             >
               {promo.price}
             </span>
@@ -116,14 +116,14 @@ export function Hero({ site }: { site: Content }) {
             <a
               href={promo.href}
               onClick={go(promo.href)}
-              className="group inline-flex items-center gap-2 rounded-full bg-gold px-7 py-4 font-semibold text-onAccent shadow-lg shadow-black/40 transition-all duration-300 hover:bg-gold-soft hover:shadow-xl active:scale-[0.98]"
+              className="group inline-flex items-center gap-2 rounded-full bg-base px-7 py-4 font-semibold text-ink shadow-lg shadow-ink/30 transition-all duration-300 hover:bg-white hover:shadow-xl active:scale-[0.98]"
             >
               {hero.primaryCta}
               <span aria-hidden className="transition-transform duration-300 group-hover:translate-x-1">→</span>
             </a>
             <a
               href={contact.phoneHref}
-              className="inline-flex items-center gap-2.5 rounded-full border border-white/35 px-7 py-4 font-semibold text-white transition-colors duration-300 hover:border-gold-soft hover:text-gold-soft"
+              className="inline-flex items-center gap-2.5 rounded-full border border-white/35 px-7 py-4 font-semibold text-white transition-colors duration-300 hover:border-white hover:bg-white/10"
             >
               <PhoneIcon />
               <span>{ui.callAria}</span>
@@ -137,7 +137,7 @@ export function Hero({ site }: { site: Content }) {
             variants={item}
             href={menuHref}
             onClick={go(menuHref)}
-            className="group mt-5 inline-flex items-center gap-1.5 text-sm font-medium text-white/75 transition-colors duration-300 hover:text-gold-soft"
+            className="group mt-5 inline-flex items-center gap-1.5 text-sm font-medium text-white/75 transition-colors duration-300 hover:text-white"
           >
             {hero.takeawayLink}
             <span aria-hidden className="transition-transform duration-300 group-hover:translate-x-1">→</span>
@@ -191,10 +191,24 @@ export function Hero({ site }: { site: Content }) {
           <motion.span
             animate={{ y: [0, 8, 0] }}
             transition={{ duration: 1.8, repeat: Infinity, ease: "easeInOut" }}
-            className="block h-10 w-px bg-gradient-to-b from-gold to-transparent"
+            className="block h-10 w-px bg-gradient-to-b from-white/80 to-transparent"
           />
         </motion.div>
       )}
+
+      {/* Soft wave sweeping the photo into the cream canvas below */}
+      <svg
+        aria-hidden
+        className="pointer-events-none absolute inset-x-0 bottom-[-1px] z-10 w-full text-base"
+        style={{ height: "clamp(40px, 6vw, 90px)" }}
+        viewBox="0 0 1440 90"
+        preserveAspectRatio="none"
+      >
+        <path
+          fill="currentColor"
+          d="M0,52 C180,92 340,16 540,30 C740,44 880,96 1080,74 C1220,59 1330,28 1440,40 L1440,90 L0,90 Z"
+        />
+      </svg>
     </section>
   );
 }

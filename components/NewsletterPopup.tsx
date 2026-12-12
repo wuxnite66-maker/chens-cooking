@@ -79,7 +79,7 @@ export function NewsletterPopup({ site }: { site: Content }) {
   if (!open || typeof document === "undefined") return null;
 
   const input =
-    "w-full rounded-lg border border-gold/40 bg-black/30 px-4 py-3 text-cream placeholder:text-muted/80 outline-none transition-colors focus:border-gold";
+    "w-full rounded-lg border border-line bg-surface-2 px-4 py-3 text-cream placeholder:text-muted/80 outline-none transition-colors focus:border-gold";
 
   const waBtn = (
     <a
@@ -95,7 +95,7 @@ export function NewsletterPopup({ site }: { site: Content }) {
 
   return createPortal(
     <div
-      className="fixed inset-0 z-[140] flex items-center justify-center bg-black/70 p-4 backdrop-blur-sm"
+      className="fixed inset-0 z-[140] flex items-center justify-center bg-ink/70 p-4 backdrop-blur-sm"
       role="dialog"
       aria-modal="true"
       aria-label={nl.h1}
@@ -103,7 +103,7 @@ export function NewsletterPopup({ site }: { site: Content }) {
         if (e.target === e.currentTarget) dismiss();
       }}
     >
-      <div className="relative flex w-full max-w-[900px] overflow-hidden rounded-xl border border-line bg-ink shadow-2xl shadow-black/60">
+      <div className="relative flex w-full max-w-[900px] overflow-hidden rounded-xl border border-line bg-surface shadow-2xl shadow-ink/30">
         {/* left image */}
         <div className="hidden w-[42%] shrink-0 self-stretch sm:block">
           {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -116,7 +116,7 @@ export function NewsletterPopup({ site }: { site: Content }) {
             type="button"
             onClick={dismiss}
             aria-label={nl.close}
-            className="absolute right-3 top-3 flex h-9 w-9 items-center justify-center rounded-full text-lg text-muted transition-colors hover:bg-white/5 hover:text-cream"
+            className="absolute right-3 top-3 flex h-9 w-9 items-center justify-center rounded-full text-lg text-muted transition-colors hover:bg-ink/5 hover:text-cream"
           >
             ✕
           </button>
@@ -126,13 +126,13 @@ export function NewsletterPopup({ site }: { site: Content }) {
 
           {/* On phones the festive side panel is hidden, so carry the notice here. */}
           {site.hours.closure && (
-            <div className="mt-5 flex items-center justify-center gap-2.5 rounded-lg border border-[rgba(201,162,75,0.4)] bg-[rgba(201,162,75,0.09)] px-3 py-2.5 text-center sm:hidden">
-              <svg aria-hidden viewBox="0 0 24 24" className="h-5 w-5 shrink-0 text-gold-soft" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+            <div className="mt-5 flex items-center justify-center gap-2.5 rounded-lg border border-gold/30 bg-gold/8 px-3 py-2.5 text-center sm:hidden">
+              <svg aria-hidden viewBox="0 0 24 24" className="h-5 w-5 shrink-0 text-gold" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
                 <path d="M12 3 7.5 9h2.6L6.5 14.5h3.2L6 20h12l-3.7-5.5h3.2L13.9 9h2.6L12 3Z" />
                 <path d="M11 20v2h2v-2" />
               </svg>
               <span className="text-sm">
-                <span className="font-semibold text-gold-soft">{site.hours.closure.title}</span>
+                <span className="font-semibold text-gold">{site.hours.closure.title}</span>
                 <span className="mx-1.5 text-muted">·</span>
                 <span className="font-medium text-cream">{site.hours.closure.text}</span>
               </span>
@@ -141,7 +141,7 @@ export function NewsletterPopup({ site }: { site: Content }) {
 
           {status === "success" ? (
             <div className="mt-8 flex flex-col items-center py-6 text-center">
-              <span className="mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-gold/15 text-2xl text-gold">
+              <span className="mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-gold/10 text-2xl text-gold">
                 ✓
               </span>
               <h3 className="font-serif text-2xl font-semibold text-cream">{nl.success}</h3>

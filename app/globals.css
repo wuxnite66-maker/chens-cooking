@@ -3,20 +3,30 @@
 @tailwind utilities;
 
 :root {
-  /* Elegant dark-marble theme: deep green-black canvas + refined gold.
-     --ink is the solid dark base (footer, fields, chips); surfaces are
-     slightly translucent so the marble shimmers through. */
-  --ink: #0c0d0a;
-  --surface: rgba(19, 20, 15, 0.72);
-  --surface-2: rgba(30, 30, 22, 0.78);
-  --line: rgba(201, 162, 75, 0.2);
-  --cream: #f6f1e9; /* primary text (light) */
-  --muted: #a8a08f; /* secondary text */
-  --gold: #c9a24b;
-  --gold-soft: #e3c77e;
-  --gold-deep: #9a7b34;
-  --lacquer: #cf5a49;
-  --on-accent: #1b130b; /* text on gold */
+  /* Warm, light editorial theme — cream canvas, deep cocoa, burgundy accent.
+     Values are bare "R G B" triplets so Tailwind can apply opacity
+     modifiers (bg-ink/60, border-gold/40 …). Use rgb(var(--x)) in plain CSS.
+
+     NAMING NOTE: the token names are inherited from the earlier dark theme.
+     Their ROLE is what matters now:
+       --base     page background (cream)
+       --ink      dark cocoa surfaces (footer, dark cards, navbar)
+       --cream    PRIMARY TEXT on light backgrounds (i.e. dark cocoa)
+       --on-ink   text on the dark cocoa surfaces (light)
+       --gold     accent (burgundy) */
+  --base: 249 245 240; /* #f9f5f0 */
+  --ink: 34 22 17; /* #221611 */
+  --surface: 255 255 255;
+  --surface-2: 246 242 238; /* #f6f2ee */
+  --line: 228 220 211;
+  --cream: 34 22 17; /* primary text (dark on cream) */
+  --on-ink: 249 245 240; /* text on dark cocoa */
+  --muted: 124 108 98;
+  --gold: 98 39 55; /* #622737 burgundy */
+  --gold-soft: 140 62 82;
+  --gold-deep: 68 25 37;
+  --lacquer: 178 58 46;
+  --on-accent: 249 245 240; /* text on burgundy */
 
   /* Mobile: two-row navbar (logo row + category row) — taller.
      md+: single row. Section paddings/scroll offsets follow automatically. */
@@ -31,7 +41,7 @@
 }
 
 * {
-  border-color: var(--line);
+  border-color: rgb(var(--line));
 }
 
 html {
@@ -51,23 +61,19 @@ html {
 }
 
 body {
-  background-color: var(--ink);
-  color: var(--cream);
-  font-feature-settings: "ss01", "cv01";
+  background-color: rgb(var(--base));
+  color: rgb(var(--cream));
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
 
-/* Fixed marble backdrop (own layer → smooth on mobile too), with a soft
-   dark scrim so text and cards stay perfectly readable. */
+/* Flat cream canvas — the photography carries the warmth now. */
 body::before {
   content: "";
   position: fixed;
   inset: 0;
   z-index: -1;
-  background:
-    linear-gradient(rgba(9, 10, 8, 0.5), rgba(7, 8, 6, 0.68)),
-    url("/images/marble-bg.jpg") center / cover no-repeat;
+  background: rgb(var(--base));
 }
 
 /* Tabular figures for prices so columns don't shift */
@@ -81,7 +87,7 @@ body::before {
   text-transform: uppercase;
   font-size: 0.72rem;
   font-weight: 600;
-  color: var(--gold);
+  color: rgb(var(--gold));
 }
 
 /* Thin gold rule */
@@ -90,8 +96,8 @@ body::before {
   background: linear-gradient(
     90deg,
     transparent,
-    var(--gold) 35%,
-    var(--gold) 65%,
+    rgb(var(--gold)) 35%,
+    rgb(var(--gold)) 65%,
     transparent
   );
   opacity: 0.4;
@@ -120,7 +126,7 @@ body::before {
 
 /* Visible, on-brand focus ring (never removed) */
 :where(a, button, input, textarea, select, [tabindex]):focus-visible {
-  outline: 2px solid var(--gold-soft);
+  outline: 2px solid rgb(var(--gold));
   outline-offset: 3px;
   border-radius: 4px;
 }
@@ -139,8 +145,16 @@ body::before {
 
 /* Custom selection */
 ::selection {
-  background: var(--gold);
-  color: #0b0a09;
+  background: rgb(var(--gold));
+  color: rgb(var(--on-accent));
+}
+
+/* Soft wave divider between a photo band and the cream canvas (Milyn-style) */
+.wave-top {
+  display: block;
+  width: 100%;
+  height: clamp(36px, 5vw, 72px);
+  color: rgb(var(--base));
 }
 
 /* Menu flipbook — page-turn animations */

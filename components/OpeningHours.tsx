@@ -5,7 +5,7 @@ import type { Content } from "@/content/site";
 
 function TreeIcon() {
   return (
-    <svg aria-hidden viewBox="0 0 24 24" className="h-5 w-5 shrink-0 text-gold-soft" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+    <svg aria-hidden viewBox="0 0 24 24" className="h-5 w-5 shrink-0 text-gold" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
       <path d="M12 3 7.5 9h2.6L6.5 14.5h3.2L6 20h12l-3.7-5.5h3.2L13.9 9h2.6L12 3Z" />
       <path d="M11 20v2h2v-2" />
     </svg>
@@ -90,12 +90,12 @@ export function OpeningHours({ site }: { site: Content }) {
             <span
               className={`inline-flex items-center gap-2 rounded-full border px-3 py-1 text-xs font-semibold ${
                 badge.open
-                  ? "border-emerald-400/40 bg-emerald-500/12 text-emerald-300"
-                  : "border-line bg-ink/50 text-muted"
+                  ? "border-emerald-600/30 bg-emerald-600/10 text-emerald-800"
+                  : "border-line bg-surface-2 text-muted"
               }`}
             >
               <span
-                className={`h-2 w-2 rounded-full ${badge.open ? "animate-pulse bg-emerald-400" : "bg-muted"}`}
+                className={`h-2 w-2 rounded-full ${badge.open ? "animate-pulse bg-emerald-600" : "bg-muted"}`}
               />
               {badge.text}
             </span>
@@ -114,9 +114,9 @@ export function OpeningHours({ site }: { site: Content }) {
                 }`}
               >
                 <span className="flex items-center gap-2">
-                  <span className={isToday ? "font-semibold text-gold-soft" : "text-cream"}>{d.day}</span>
+                  <span className={isToday ? "font-semibold text-gold" : "text-cream"}>{d.day}</span>
                   {isToday && (
-                    <span className="rounded bg-gold/25 px-1.5 py-px text-[9px] font-bold uppercase tracking-wider text-gold-soft">
+                    <span className="rounded bg-gold/25 px-1.5 py-px text-[9px] font-bold uppercase tracking-wider text-gold">
                       {isHu ? "Ma" : "Heute"}
                     </span>
                   )}
@@ -130,7 +130,7 @@ export function OpeningHours({ site }: { site: Content }) {
                     closed
                       ? "font-medium text-lacquer"
                       : isToday
-                        ? "tabular font-semibold text-gold-soft"
+                        ? "tabular font-semibold text-gold"
                         : "tabular text-cream"
                   }
                 >
@@ -143,10 +143,10 @@ export function OpeningHours({ site }: { site: Content }) {
 
         {/* Seasonal closing notice (e.g. Christmas) */}
         {hours.closure && (
-          <div className="mt-4 flex items-center gap-3 rounded-lg border border-[rgba(201,162,75,0.4)] bg-[rgba(201,162,75,0.09)] px-3.5 py-3">
+          <div className="mt-4 flex items-center gap-3 rounded-lg border border-gold/30 bg-gold/8 px-3.5 py-3">
             <TreeIcon />
             <div className="min-w-0">
-              <p className="text-[11px] font-semibold uppercase tracking-wider text-gold-soft">
+              <p className="text-[11px] font-semibold uppercase tracking-wider text-gold">
                 {hours.closure.title}
               </p>
               <p className="text-sm font-medium text-cream">{hours.closure.text}</p>

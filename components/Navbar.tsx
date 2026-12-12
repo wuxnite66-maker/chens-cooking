@@ -33,8 +33,8 @@ export function Navbar({ site }: { site: Content }) {
     <header
       className={`fixed inset-x-0 top-[var(--promo-h)] z-50 border-b backdrop-blur-md transition-colors duration-500 ${
         scrolled
-          ? "border-line bg-[rgba(12,13,10,0.92)] shadow-sm shadow-black/5"
-          : "border-transparent bg-[rgba(12,13,10,0.72)]"
+          ? "border-line bg-base/95 shadow-sm shadow-ink/5"
+          : "border-transparent bg-base/80"
       }`}
       style={{ height: "var(--header-h)" }}
     >

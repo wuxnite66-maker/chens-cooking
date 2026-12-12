@@ -14,21 +14,21 @@ function WhatsAppIcon({ className = "" }: { className?: string }) {
 export function Footer({ site }: { site: Content }) {
   const { contact, hours, nav, legal, social, ui } = site;
   return (
-    <footer className="border-t border-line bg-ink">
+    <footer className="bg-ink text-onInk">
       <div className="mx-auto max-w-content px-5 py-16 sm:px-8">
         <div className="grid gap-10 md:grid-cols-3">
           <div>
             <Logo />
-            <p className="mt-5 max-w-xs text-sm leading-relaxed text-muted">
+            <p className="mt-5 max-w-xs text-sm leading-relaxed text-onInk/65">
               {ui.footerBlurb}
             </p>
           </div>
 
           <div>
-            <h3 className="text-xs font-semibold uppercase tracking-[0.22em] text-gold">
+            <h3 className="text-xs font-semibold uppercase tracking-[0.22em] text-gold-soft">
               {ui.footerVisit}
             </h3>
-            <address className="mt-4 not-italic text-muted">
+            <address className="mt-4 not-italic text-onInk/65">
               {contact.address.street}
               <br />
               {contact.address.zip} {contact.address.city}
@@ -37,11 +37,11 @@ export function Footer({ site }: { site: Content }) {
             </address>
             <a
               href={contact.phoneHref}
-              className="mt-3 inline-block text-cream transition-colors hover:text-gold"
+              className="mt-3 inline-block text-onInk transition-colors hover:text-onInk"
             >
               {contact.phone}
             </a>
-            <p className="mt-3 text-sm text-muted">
+            <p className="mt-3 text-sm text-onInk/65">
               {hours.label} · {hours.range}
             </p>
             <div className="mt-4 flex flex-col gap-2.5">
@@ -49,7 +49,7 @@ export function Footer({ site }: { site: Content }) {
                 href={social.whatsapp.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group inline-flex items-center gap-2 text-muted transition-colors hover:text-gold"
+                className="group inline-flex items-center gap-2 text-onInk/65 transition-colors hover:text-onInk"
                 aria-label={`Chen's Cooking – ${social.whatsapp.label}`}
               >
                 <WhatsAppIcon className="h-5 w-5" />
@@ -59,7 +59,7 @@ export function Footer({ site }: { site: Content }) {
           </div>
 
           <nav aria-label={ui.footerDiscover}>
-            <h3 className="text-xs font-semibold uppercase tracking-[0.22em] text-gold">
+            <h3 className="text-xs font-semibold uppercase tracking-[0.22em] text-gold-soft">
               {ui.footerDiscover}
             </h3>
             <ul className="mt-4 grid grid-cols-2 gap-x-6 gap-y-2.5">
@@ -67,7 +67,7 @@ export function Footer({ site }: { site: Content }) {
                 <li key={item.href}>
                   <CurtainLink
                     href={item.href}
-                    className="text-muted transition-colors hover:text-cream"
+                    className="text-onInk/65 transition-colors hover:text-onInk"
                   >
                     {item.label}
                   </CurtainLink>
@@ -77,13 +77,13 @@ export function Footer({ site }: { site: Content }) {
           </nav>
         </div>
 
-        <div className="mt-14 flex flex-col items-center justify-between gap-4 border-t border-line pt-6 text-sm text-muted sm:flex-row">
+        <div className="mt-14 flex flex-col items-center justify-between gap-4 border-t border-onInk/15 pt-6 text-sm text-onInk/65 sm:flex-row">
           <p>{legal.copyright}</p>
           <nav className="flex items-center gap-5" aria-label="Rechtliches">
-            <Link href={`/${site.locale}/impressum`} className="transition-colors hover:text-gold">
+            <Link href={`/${site.locale}/impressum`} className="transition-colors hover:text-onInk">
               {legal.impressum}
             </Link>
-            <Link href={`/${site.locale}/datenschutz`} className="transition-colors hover:text-gold">
+            <Link href={`/${site.locale}/datenschutz`} className="transition-colors hover:text-onInk">
               {legal.privacy}
             </Link>
           </nav>
