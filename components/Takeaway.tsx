@@ -2,6 +2,7 @@ import type { Content } from "@/content/site";
 import { Reveal } from "./Reveal";
 import { SectionHeading } from "./SectionHeading";
 import { MenuFlipbook } from "./MenuFlipbook";
+import { BowlsSection } from "./BowlsSection";
 
 function PhoneIcon() {
   return (
@@ -84,8 +85,13 @@ export function Takeaway({ site }: { site: Content }) {
           </Reveal>
         </div>
 
+        {/* Signature bowls */}
+        <div className="mt-16">
+          <BowlsSection site={site} />
+        </div>
+
         {/* Menu — flip through the real menu pages (food spreads + drinks) */}
-        <div className="mt-14">
+        <div className="mt-20">
           <MenuFlipbook site={site} />
         </div>
 

@@ -55,6 +55,17 @@ export const de = {
       title: "Weihnachten 2026",
       text: "Am 24. & 25. Dezember geschlossen",
     },
+    // New Year's Eve buffet — shown in the festive card and on the prices page.
+    nye: {
+      badge: "Silvester",
+      date: "31. Dezember 2026",
+      price: "9990",
+      priceNote: "pro Person",
+      title: "Silvester-Buffet",
+      includes: "Inklusive unbegrenzt Getränke & Bier",
+      time: "11:30 – 22:00",
+    },
+    openOtherDays: "An allen anderen Tagen normal geöffnet",
     days: [
       { day: "Montag", time: "11:30 – 22:00" },
       { day: "Dienstag", time: "11:30 – 22:00" },
@@ -201,6 +212,28 @@ export const de = {
         { age: "8 – 11 Jahre", price: "5490 Ft" },
       ],
     },
+  },
+
+  bowls: {
+    eyebrow: "Neu",
+    title: "Unsere Bowls",
+    sub: "Frisch im Wok zubereitet — zum Hier-Essen oder Mitnehmen.",
+    price: "3590",
+    priceNote: "pro Bowl",
+    items: [
+      {
+        name: "Nudel-Bowl",
+        desc: "Gebratene Nudeln mit knusprigem Hühnerfleisch, Frühlingszwiebeln und frischem Salat.",
+        image: "/images/bowl-nudeln.jpg",
+        alt: "Nudel-Bowl mit knusprigem Hühnerfleisch, Mais und Salat",
+      },
+      {
+        name: "Reis-Bowl",
+        desc: "Gebratener Reis mit Hühnerfleisch, Gemüse und frischem Salat.",
+        image: "/images/bowl-reis.jpg",
+        alt: "Reis-Bowl mit Hühnerfleisch, Gemüse und Salat",
+      },
+    ],
   },
 
   takeaway: {

@@ -5,8 +5,9 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
-import { site } from "@/content/site";
+import { getContent, site } from "@/content/site";
 import { EASE_OUT } from "@/lib/motion";
+import { FestiveCard } from "./FestiveCard";
 
 /**
  * Cinematic splash / language gate.
@@ -379,7 +380,7 @@ export function Splash() {
           }}
         >
           <motion.div
-            className="relative w-full max-w-[340px] sm:max-w-[400px]"
+            className="relative w-full max-w-[360px] sm:max-w-[440px]"
             initial={reduce ? { opacity: 0 } : { opacity: 0, scale: 0.86, y: 26 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             transition={
@@ -388,13 +389,7 @@ export function Splash() {
                 : { type: "spring", stiffness: 220, damping: 20, mass: 0.8 }
             }
           >
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src="/images/newsletter-xmas-bi.jpg"
-              alt="Chen's Cooking — 24. & 25. Dezember 2026 geschlossen · zárva"
-              className="w-full rounded-xl border border-[rgba(201,162,75,0.45)] shadow-2xl shadow-black/70"
-              draggable={false}
-            />
+            <FestiveCard site={site} alt={getContent("hu")} compact />
             <button
               type="button"
               onClick={() => setNotice(false)}

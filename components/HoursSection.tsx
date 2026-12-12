@@ -1,6 +1,7 @@
 import type { Content } from "@/content/site";
 import { Reveal } from "./Reveal";
 import { OpeningHours } from "./OpeningHours";
+import { FestiveCard } from "./FestiveCard";
 import { CurtainLink } from "./PageTransition";
 
 function PhoneIcon() {
@@ -30,6 +31,11 @@ export function HoursSection({ site }: { site: Content }) {
             <p className="mt-6 border-t border-line pt-4 text-sm text-muted">
               {hours.note} · {contact.address.street}, {contact.address.zip} {contact.address.city}
             </p>
+          </div>
+
+          {/* Festive season: closing days + New Year's Eve buffet */}
+          <div className="mt-6">
+            <FestiveCard site={site} compact />
           </div>
 
           <div className="mt-8 flex flex-wrap items-center justify-center gap-4">

@@ -48,6 +48,16 @@ export const hu: Content = {
       title: "Karácsony 2026",
       text: "December 24-én és 25-én zárva",
     },
+    nye: {
+      badge: "Szilveszter",
+      date: "2026. december 31.",
+      price: "9990",
+      priceNote: "/ fő",
+      title: "Szilveszteri svédasztal",
+      includes: "Korlátlan itallal és sörrel",
+      time: "11:30 – 22:00",
+    },
+    openOtherDays: "A többi napon a szokásos nyitvatartás",
     days: [
       { day: "Hétfő", time: "11:30 – 22:00" },
       { day: "Kedd", time: "11:30 – 22:00" },
@@ -194,6 +204,28 @@ export const hu: Content = {
         { age: "8 – 11 év", price: "5490 Ft" },
       ],
     },
+  },
+
+  bowls: {
+    eyebrow: "Újdonság",
+    title: "Bowljaink",
+    sub: "Frissen, wokban készítve — helyben vagy elvitelre.",
+    price: "3590",
+    priceNote: "/ bowl",
+    items: [
+      {
+        name: "Tésztás bowl",
+        desc: "Sült tészta ropogós csirkehússal, újhagymával és friss salátával.",
+        image: "/images/bowl-nudeln.jpg",
+        alt: "Tésztás bowl ropogós csirkehússal, kukoricával és salátával",
+      },
+      {
+        name: "Rizses bowl",
+        desc: "Sült rizs csirkehússal, zöldségekkel és friss salátával.",
+        image: "/images/bowl-reis.jpg",
+        alt: "Rizses bowl csirkehússal, zöldségekkel és salátával",
+      },
+    ],
   },
 
   takeaway: {

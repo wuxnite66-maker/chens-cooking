@@ -2,6 +2,7 @@ import type { Content } from "@/content/site";
 import { Reveal, RevealItem } from "./Reveal";
 import { SectionHeading } from "./SectionHeading";
 import { CurtainLink } from "./PageTransition";
+import { FestiveCard } from "./FestiveCard";
 
 function Check() {
   return (
@@ -94,6 +95,11 @@ export function Pricing({ site }: { site: Content }) {
               </li>
             ))}
           </ul>
+        </Reveal>
+
+        {/* Festive season: closing days + New Year's Eve buffet */}
+        <Reveal className="mt-8">
+          <FestiveCard site={site} />
         </Reveal>
       </div>
     </section>
