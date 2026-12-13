@@ -26,7 +26,7 @@ export function HoursSection({ site }: { site: Content }) {
         </Reveal>
 
         <Reveal className="mx-auto mt-14 max-w-xl">
-          <div className="rounded-2xl border border-line bg-ink p-6 sm:p-8">
+          <div className="rounded-2xl border border-line bg-surface p-6 sm:p-8">
             <OpeningHours site={site} />
             <p className="mt-6 border-t border-line pt-4 text-sm text-muted">
               {hours.note} · {contact.address.street}, {contact.address.zip} {contact.address.city}

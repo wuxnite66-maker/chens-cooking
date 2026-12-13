@@ -96,7 +96,7 @@ export function Splash() {
         };
 
   return (
-    <main className="relative flex min-h-dvh flex-col overflow-hidden text-cream">
+    <main className="relative flex min-h-dvh flex-col overflow-hidden text-white">
       {/* ---- Backdrop: real photo, slow Ken-Burns zoom ---- */}
       <div aria-hidden className="absolute inset-0">
         <motion.div
@@ -122,12 +122,12 @@ export function Splash() {
           </motion.div>
         </motion.div>
         {/* dark scrim so the cream/gold text stays readable on the bright sky */}
-        <div className="absolute inset-0 bg-black/45" />
-        <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/30 to-black/85" />
+        <div className="absolute inset-0 bg-ink/28" />
+        <div className="absolute inset-0 bg-gradient-to-b from-ink/45 via-ink/12 to-ink/82" />
         {/* breathing gold ember-glow, bottom left */}
         <motion.div
           className="absolute bottom-0 left-0 h-[60vh] w-[60vw]"
-          style={{ background: "radial-gradient(60% 60% at 18% 85%, rgba(201,162,75,0.26), transparent 70%)" }}
+          style={{ background: "radial-gradient(60% 60% at 18% 85%, rgba(98,39,55,0.4), transparent 70%)" }}
           animate={reduce ? undefined : { opacity: [0.4, 0.85, 0.4], scale: [1, 1.12, 1] }}
           transition={{ duration: 9, repeat: Infinity, ease: "easeInOut" }}
         />
@@ -154,7 +154,7 @@ export function Splash() {
                 bottom: -10,
                 width: p.size,
                 height: p.size,
-                background: "radial-gradient(circle, rgba(240,205,130,0.95), rgba(201,162,75,0.35) 60%, transparent)",
+                background: "radial-gradient(circle, rgba(249,245,240,0.9), rgba(249,245,240,0.3) 60%, transparent)",
                 filter: "blur(0.6px)",
               }}
               animate={{
@@ -172,11 +172,11 @@ export function Splash() {
       {!reduce && (
         <div aria-hidden className="pointer-events-none absolute inset-0 hidden sm:block">
           {/* top-left */}
-          <motion.span className="absolute left-6 top-6 h-px w-24 origin-left bg-gradient-to-r from-[rgba(201,162,75,0.8)] to-transparent" initial={{ scaleX: 0 }} animate={{ scaleX: 1 }} transition={{ delay: D.corners, duration: 0.8, ease: EASE_OUT }} />
-          <motion.span className="absolute left-6 top-6 h-24 w-px origin-top bg-gradient-to-b from-[rgba(201,162,75,0.8)] to-transparent" initial={{ scaleY: 0 }} animate={{ scaleY: 1 }} transition={{ delay: D.corners + 0.1, duration: 0.8, ease: EASE_OUT }} />
+          <motion.span className="absolute left-6 top-6 h-px w-24 origin-left bg-gradient-to-r from-[rgba(249,245,240,0.75)] to-transparent" initial={{ scaleX: 0 }} animate={{ scaleX: 1 }} transition={{ delay: D.corners, duration: 0.8, ease: EASE_OUT }} />
+          <motion.span className="absolute left-6 top-6 h-24 w-px origin-top bg-gradient-to-b from-[rgba(249,245,240,0.75)] to-transparent" initial={{ scaleY: 0 }} animate={{ scaleY: 1 }} transition={{ delay: D.corners + 0.1, duration: 0.8, ease: EASE_OUT }} />
           {/* bottom-right */}
-          <motion.span className="absolute bottom-16 right-6 h-px w-24 origin-right bg-gradient-to-l from-[rgba(201,162,75,0.8)] to-transparent" initial={{ scaleX: 0 }} animate={{ scaleX: 1 }} transition={{ delay: D.corners + 0.2, duration: 0.8, ease: EASE_OUT }} />
-          <motion.span className="absolute bottom-16 right-6 h-24 w-px origin-bottom bg-gradient-to-t from-[rgba(201,162,75,0.8)] to-transparent" initial={{ scaleY: 0 }} animate={{ scaleY: 1 }} transition={{ delay: D.corners + 0.3, duration: 0.8, ease: EASE_OUT }} />
+          <motion.span className="absolute bottom-16 right-6 h-px w-24 origin-right bg-gradient-to-l from-[rgba(249,245,240,0.75)] to-transparent" initial={{ scaleX: 0 }} animate={{ scaleX: 1 }} transition={{ delay: D.corners + 0.2, duration: 0.8, ease: EASE_OUT }} />
+          <motion.span className="absolute bottom-16 right-6 h-24 w-px origin-bottom bg-gradient-to-t from-[rgba(249,245,240,0.75)] to-transparent" initial={{ scaleY: 0 }} animate={{ scaleY: 1 }} transition={{ delay: D.corners + 0.3, duration: 0.8, ease: EASE_OUT }} />
         </div>
       )}
 
@@ -207,7 +207,7 @@ export function Splash() {
         {/* Wordmark */}
         <div className="pt-28 sm:pt-40">
           <motion.p
-            className="mb-4 text-xs font-semibold uppercase tracking-[0.32em] text-gold"
+            className="mb-4 text-xs font-semibold uppercase tracking-[0.32em] text-white/80"
             initial={{ opacity: 0, y: reduce ? 0 : 14, letterSpacing: reduce ? "0.32em" : "0.55em" }}
             animate={{ opacity: 1, y: 0, letterSpacing: "0.32em" }}
             transition={{ delay: D.kicker, duration: 0.9, ease: EASE_OUT }}
@@ -216,7 +216,7 @@ export function Splash() {
           </motion.p>
 
           {/* Letter cascade + shimmer sweep */}
-          <h1 className="relative font-serif text-5xl font-semibold tracking-tight text-cream sm:text-7xl">
+          <h1 className="relative font-serif text-5xl font-bold uppercase tracking-tight text-white sm:text-7xl">
             <span className="sr-only">CHEN&rsquo;S COOKING</span>
             <span aria-hidden className="relative inline-block overflow-hidden pb-1 align-bottom">
               {WORDMARK_WORDS.map(({ word, offset }, wi) => (
@@ -242,7 +242,7 @@ export function Splash() {
                   className="pointer-events-none absolute inset-y-0 w-1/3 -skew-x-12"
                   style={{
                     background:
-                      "linear-gradient(105deg, transparent, rgba(255,236,190,0.38), transparent)",
+                      "linear-gradient(105deg, transparent, rgba(255,255,255,0.45), transparent)",
                   }}
                   initial={{ x: "-160%" }}
                   animate={{ x: "420%" }}
@@ -262,7 +262,7 @@ export function Splash() {
           </motion.p>
 
           <motion.div
-            className="mt-6 h-px w-72 origin-left bg-gradient-to-r from-gold via-[rgba(201,162,75,0.6)] to-transparent sm:w-[28rem]"
+            className="mt-6 h-px w-72 origin-left bg-gradient-to-r from-white/80 via-white/40 to-transparent sm:w-[28rem]"
             initial={{ scaleX: 0 }}
             animate={{ scaleX: 1 }}
             transition={{ delay: D.line, duration: 1.0, ease: EASE_OUT }}
@@ -296,7 +296,7 @@ export function Splash() {
                 <Link
                   href={c.href}
                   onClick={go(c.href)}
-                  className="group relative inline-flex items-center gap-4 overflow-hidden rounded-full border border-[rgba(201,162,75,0.45)] bg-[rgba(12,11,9,0.62)] px-8 py-4 font-serif text-3xl text-cream shadow-lg shadow-black/40 backdrop-blur-sm transition-colors duration-300 hover:border-gold hover:bg-gold hover:text-onAccent sm:text-4xl"
+                  className="group relative inline-flex items-center gap-4 overflow-hidden rounded-full border border-white/60 bg-base/90 px-8 py-4 font-serif text-3xl uppercase text-ink shadow-lg shadow-ink/30 backdrop-blur-sm transition-colors duration-300 hover:bg-white sm:text-4xl"
                 >
                   {/* soft gold pulse */}
                   {!reduce && (
@@ -304,9 +304,9 @@ export function Splash() {
                       aria-hidden
                       className="absolute inset-0 rounded-full"
                       animate={{ boxShadow: [
-                        "0 0 0px 0px rgba(201,162,75,0)",
-                        "0 0 34px 6px rgba(201,162,75,0.32)",
-                        "0 0 0px 0px rgba(201,162,75,0)",
+                        "0 0 0px 0px rgba(249,245,240,0)",
+                        "0 0 34px 6px rgba(249,245,240,0.35)",
+                        "0 0 0px 0px rgba(249,245,240,0)",
                       ] }}
                       transition={{ duration: 3.6, repeat: Infinity, ease: "easeInOut", delay: 3 + i * 1.2 }}
                     />
@@ -316,11 +316,11 @@ export function Splash() {
                     aria-hidden
                     className="pointer-events-none absolute inset-y-0 left-0 w-1/3 -translate-x-[220%] -skew-x-12 bg-gradient-to-r from-transparent via-white/30 to-transparent transition-transform duration-700 ease-out group-hover:translate-x-[420%]"
                   />
-                  <span className="text-xs font-semibold uppercase tracking-[0.3em] text-gold transition-colors group-hover:text-onAccent">
+                  <span className="text-xs font-semibold uppercase tracking-[0.3em] text-gold transition-colors">
                     {c.tag}
                   </span>
                   {c.label}
-                  <span aria-hidden className="-ml-1 translate-x-0 text-2xl text-gold opacity-0 transition-all duration-300 group-hover:translate-x-1 group-hover:text-onAccent group-hover:opacity-100 sm:text-3xl">
+                  <span aria-hidden className="-ml-1 translate-x-0 text-2xl text-gold opacity-0 transition-all duration-300 group-hover:translate-x-1 group-hover:opacity-100 sm:text-3xl">
                     →
                   </span>
                 </Link>
@@ -332,7 +332,7 @@ export function Splash() {
 
       {/* ---- Bottom info bar rises in ---- */}
       <motion.footer
-        className="absolute inset-x-0 bottom-0 z-10 border-t border-line bg-[rgba(12,11,9,0.78)] backdrop-blur-md"
+        className="absolute inset-x-0 bottom-0 z-10 border-t border-white/15 bg-ink/85 text-onInk backdrop-blur-md"
         initial={reduce ? { opacity: 0 } : { y: "110%" }}
         animate={reduce ? { opacity: 1 } : { y: 0 }}
         transition={{ delay: D.bar, duration: 0.9, ease: EASE_OUT }}
@@ -340,15 +340,15 @@ export function Splash() {
         <div className="mx-auto flex max-w-content flex-col gap-2 px-6 py-3.5 text-sm text-muted sm:flex-row sm:items-center sm:gap-8 sm:px-10">
           {[
             <span key="h" className="flex items-center gap-2.5">
-              <span className="inline-block h-1.5 w-1.5 rotate-45 bg-gold" />
+              <span className="inline-block h-1.5 w-1.5 rotate-45 bg-gold-soft" />
               {hours.label} · {hours.range}
             </span>,
-            <a key="p" href={contact.phoneHref} className="flex items-center gap-2.5 transition-colors hover:text-cream">
-              <span className="inline-block h-1.5 w-1.5 rotate-45 bg-gold" />
+            <a key="p" href={contact.phoneHref} className="flex items-center gap-2.5 transition-colors hover:text-white">
+              <span className="inline-block h-1.5 w-1.5 rotate-45 bg-gold-soft" />
               {contact.phone}
             </a>,
             <span key="a" className="flex items-center gap-2.5 sm:ml-auto">
-              <span className="inline-block h-1.5 w-1.5 rotate-45 bg-gold" />
+              <span className="inline-block h-1.5 w-1.5 rotate-45 bg-gold-soft" />
               {contact.address.street}, {contact.address.zip} {contact.address.city}
             </span>,
           ].map((node, i) => (
@@ -368,7 +368,7 @@ export function Splash() {
       {/* ---- Seasonal notice, pops in over the language gate ---- */}
       {notice && !leaving && (
         <motion.div
-          className="fixed inset-0 z-[100] flex items-center justify-center bg-black/70 p-5 backdrop-blur-sm"
+          className="fixed inset-0 z-[100] flex items-center justify-center bg-ink/75 p-5 backdrop-blur-sm"
           role="dialog"
           aria-modal="true"
           aria-label={hours.closure?.title ?? "Info"}
@@ -394,7 +394,7 @@ export function Splash() {
               type="button"
               onClick={() => setNotice(false)}
               aria-label="Schließen · Bezárás"
-              className="absolute -right-3 -top-3 flex h-10 w-10 items-center justify-center rounded-full border border-[rgba(201,162,75,0.5)] bg-[rgba(12,11,9,0.95)] text-lg text-gold shadow-lg transition-colors hover:bg-gold hover:text-onAccent"
+              className="absolute -right-3 -top-3 flex h-10 w-10 items-center justify-center rounded-full border border-line bg-base text-lg text-ink shadow-lg transition-colors hover:bg-gold hover:text-onAccent"
             >
               ✕
             </button>
@@ -406,14 +406,14 @@ export function Splash() {
       {leaving && (
         <motion.div
           aria-hidden
-          className="fixed inset-0 z-[90] flex items-center justify-center bg-[#0b0a09]"
+          className="fixed inset-0 z-[90] flex items-center justify-center bg-ink"
           initial={{ clipPath: "inset(50% 0 50% 0)" }}
           animate={{ clipPath: "inset(0 0 0 0)" }}
           transition={{ duration: 1.1, ease: [0.83, 0, 0.17, 1] }}
           onAnimationComplete={() => router.push(leaving)}
         >
           <motion.span
-            className="h-px w-64 bg-gradient-to-r from-transparent via-gold to-transparent sm:w-[30rem]"
+            className="h-px w-64 bg-gradient-to-r from-transparent via-white to-transparent sm:w-[30rem]"
             initial={{ scaleX: 0, opacity: 0 }}
             animate={{ scaleX: 1, opacity: 1 }}
             transition={{ duration: 0.85, delay: 0.15, ease: EASE_OUT }}
@@ -425,13 +425,13 @@ export function Splash() {
       {!reduce && !introDone && (
         <motion.div
           aria-hidden
-          className="fixed inset-0 z-[80] flex items-center justify-center bg-[#0b0a09]"
+          className="fixed inset-0 z-[80] flex items-center justify-center bg-ink"
           initial={{ clipPath: "inset(0 0 0 0)" }}
           animate={{ clipPath: "inset(50% 0 50% 0)" }}
           transition={{ delay: 0.8, duration: 0.75, ease: [0.83, 0, 0.17, 1] }}
         >
           <motion.span
-            className="h-px w-64 bg-gradient-to-r from-transparent via-gold to-transparent sm:w-[30rem]"
+            className="h-px w-64 bg-gradient-to-r from-transparent via-white to-transparent sm:w-[30rem]"
             initial={{ scaleX: 0, opacity: 0 }}
             animate={{ scaleX: 1, opacity: [0, 1, 1, 0] }}
             transition={{ duration: 1.4, times: [0, 0.35, 0.8, 1], ease: EASE_OUT }}

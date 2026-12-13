@@ -26,10 +26,10 @@ export function LegalPage({
   return (
     <>
       {/* Simple header — logo links back to the homepage */}
-      <header className="border-b border-line bg-ink">
+      <header className="border-b border-line bg-base">
         <div className="mx-auto flex max-w-content items-center justify-between px-5 py-5 sm:px-8">
           <Link href={home} aria-label={legal.homeLabel} className="transition-opacity hover:opacity-80">
-            <Logo />
+            <Logo onLight />
           </Link>
           <Link
             href={home}
@@ -41,7 +41,7 @@ export function LegalPage({
         </div>
       </header>
 
-      <main id="main" className="bg-surface">
+      <main id="main" className="bg-base">
         <article className="mx-auto max-w-3xl px-5 py-16 sm:px-8 sm:py-20">
           <p className="kicker mb-3">{doc.updated}</p>
           <h1 className="font-serif text-display-sm font-semibold text-cream">{doc.title}</h1>
@@ -49,7 +49,7 @@ export function LegalPage({
 
           {/* Impressum — key/value rows */}
           {doc.rows && (
-            <dl className="mt-10 divide-y divide-line overflow-hidden rounded-2xl border border-line bg-ink">
+            <dl className="mt-10 divide-y divide-line overflow-hidden rounded-2xl border border-line bg-surface">
               {doc.rows.map((row) => (
                 <div key={row.label} className="grid gap-1 px-6 py-4 sm:grid-cols-[minmax(0,14rem)_1fr] sm:gap-6 sm:py-5">
                   <dt className="text-sm font-medium text-muted">{row.label}</dt>
@@ -82,7 +82,7 @@ export function LegalPage({
           )}
 
           {doc.disclaimer && (
-            <p className="mt-12 rounded-2xl border border-line bg-ink p-5 text-sm leading-relaxed text-muted/80">
+            <p className="mt-12 rounded-2xl border border-line bg-surface-2 p-5 text-sm leading-relaxed text-muted">
               {doc.disclaimer}
             </p>
           )}

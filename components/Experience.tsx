@@ -12,7 +12,7 @@ export function Experience({ site }: { site: Content }) {
         <Reveal stagger className="mt-14 grid gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-2">
           {experience.points.map((p) => (
             <RevealItem key={p.title}>
-              <div className="group h-full bg-ink p-8 transition-colors duration-300 hover:bg-surface sm:p-10">
+              <div className="group h-full bg-surface p-8 transition-colors duration-300 hover:bg-surface-2 sm:p-10">
                 <h3 className="font-serif text-2xl font-semibold text-cream">
                   {p.title}
                 </h3>

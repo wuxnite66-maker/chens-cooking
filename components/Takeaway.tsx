@@ -95,7 +95,7 @@ export function Takeaway({ site }: { site: Content }) {
           <MenuFlipbook site={site} />
         </div>
 
-        <Reveal className="mt-8 flex flex-col gap-1 rounded-2xl border border-line bg-ink p-5 text-sm text-muted sm:p-6">
+        <Reveal className="mt-8 flex flex-col gap-1 rounded-2xl border border-line bg-surface-2 p-5 text-sm text-muted sm:p-6">
           <p>{takeaway.pickupNote}</p>
           <p>{takeaway.allergenNote}</p>
         </Reveal>

@@ -77,7 +77,7 @@ export function ReservationForm({ site }: { site: Content }) {
   }
 
   const field =
-    "w-full rounded-xl border border-line bg-ink px-4 py-3 text-cream placeholder:text-muted/60 transition-colors focus:border-gold focus:outline-none";
+    "w-full rounded-xl border border-line bg-white px-4 py-3 text-cream placeholder:text-muted/70 transition-colors focus:border-gold focus:outline-none";
   const labelCls = "mb-1.5 block text-sm font-medium text-cream";
 
   const Err = ({ name }: { name: string }) =>

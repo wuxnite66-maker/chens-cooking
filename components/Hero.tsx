@@ -155,7 +155,7 @@ export function Hero({ site }: { site: Content }) {
               href={promo.href}
               onClick={go(promo.href)}
               aria-label={`${promo.label} – ${promo.headline}`}
-              className="group relative block aspect-[1080/1350] w-full overflow-hidden rounded-2xl border border-gold/40 shadow-2xl shadow-black/70 ring-1 ring-black/50 transition-all duration-500 ease-out hover:-translate-y-2 hover:scale-[1.03] hover:border-gold/80 hover:shadow-[0_30px_70px_-18px_rgba(201,162,75,0.5)]"
+              className="group relative block aspect-[1080/1350] w-full overflow-hidden rounded-2xl border border-white/30 shadow-2xl shadow-ink/60 transition-all duration-500 ease-out hover:-translate-y-2 hover:scale-[1.03] hover:border-white/70 hover:shadow-[0_30px_70px_-18px_rgba(0,0,0,0.6)]"
             >
               <Image
                 src={promo.poster}

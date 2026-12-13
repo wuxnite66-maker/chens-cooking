@@ -50,7 +50,7 @@ export function Navbar({ site }: { site: Content }) {
             aria-label={`${site.name} — Startseite`}
             className="shrink-0 md:order-1"
           >
-            <Logo className="h-7 w-auto md:h-9" />
+            <Logo onLight className="h-7 w-auto md:h-9" />
           </a>
 
           <div className="flex shrink-0 items-center gap-3 md:order-3">
@@ -64,7 +64,7 @@ export function Navbar({ site }: { site: Content }) {
               >
                 DE
               </a>
-              <span className="text-line">/</span>
+              <span className="text-muted/50">/</span>
               <a
                 href="/hu"
                 onClick={go("/hu")}

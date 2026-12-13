@@ -36,7 +36,7 @@ export function Reservation({ site }: { site: Content }) {
   )}`;
 
   return (
-    <section id="kontakt" className="scroll-mt-24 bg-surface py-section">
+    <section id="kontakt" className="scroll-mt-24 py-section">
       <div className="mx-auto max-w-content px-5 sm:px-8">
         <Reveal className="mx-auto max-w-2xl text-center">
           <p className="kicker mb-4">{reservation.eyebrow}</p>
@@ -54,7 +54,7 @@ export function Reservation({ site }: { site: Content }) {
 
           {/* Contact + Hours + Map */}
           <Reveal className="flex flex-col gap-6">
-            <div className="grid gap-4 rounded-2xl border border-line bg-ink p-6 sm:p-7">
+            <div className="grid gap-4 rounded-2xl border border-line bg-surface p-6 sm:p-7">
               <a
                 href={contact.phoneHref}
                 className="flex items-start gap-4 transition-colors hover:text-gold"

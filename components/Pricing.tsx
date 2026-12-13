@@ -86,7 +86,7 @@ export function Pricing({ site }: { site: Content }) {
             {pricing.kids.tiers.map((t) => (
               <li
                 key={t.age}
-                className="rounded-xl border border-line bg-ink px-4 py-3 text-center"
+                className="rounded-xl border border-line bg-surface px-4 py-3 text-center"
               >
                 <p className="text-xs text-muted">{t.age}</p>
                 <p className="tabular mt-1 font-serif text-lg font-semibold text-gold">

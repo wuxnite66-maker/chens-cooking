@@ -122,7 +122,7 @@ export function NewsletterPopup({ site }: { site: Content }) {
           </button>
 
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/images/chens-logo.png" alt={site.name} className="mx-auto h-14 w-auto" draggable={false} />
+          <img src="/images/chens-logo-dark.png" alt={site.name} className="mx-auto h-14 w-auto" draggable={false} />
 
           {/* On phones the festive side panel is hidden, so carry the notice here. */}
           {site.hours.closure && (
